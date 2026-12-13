@@ -147,6 +147,18 @@ body {
     letter-spacing: -0.02rem;
 }
 
+.hero-section h1 .h1-kicker {
+    display: block;
+    font-family: var(--font-heading);
+    color: var(--bp-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
 .hero-section h1 .highlight {
     color: var(--bp-accent);
     border-bottom: 3px double var(--bp-accent);
@@ -894,3 +906,13 @@ body {
         text-align: center;
     }
 }
+
+/* Avaliações e FAQ (SEO) */
+.reviews-link { text-align: center; margin-top: 2rem; font-family: var(--font-heading); font-weight: 700; }
+.reviews-link a { color: var(--bp-accent); text-decoration: none; }
+.reviews-link a:hover { text-decoration: underline; }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-list details { border: 1px solid var(--bp-border); background: var(--bp-bg-card); margin-bottom: 0.8rem; padding: 1rem 1.2rem; }
+.faq-list summary { cursor: pointer; font-weight: 700; color: var(--bp-text-dark); }
+.faq-list details[open] summary { color: var(--bp-accent); margin-bottom: 0.6rem; }
+.faq-list p { color: var(--bp-text-muted); }
