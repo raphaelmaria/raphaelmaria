@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suzy — Sistema de Gestão para Clínicas Veterinárias 24h | Raphael Maria</title>
+    <meta name="description" content="Suzy é um sistema de gestão veterinária desenvolvido por Raphael Maria: prontuário, recepção, fila do veterinário, internação, estoque, caixa e multiunidades em tempo real.">
+    <link rel="canonical" href="https://raphaelmaria.com.br/suzy.html">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://raphaelmaria.com.br/suzy.html">
+    <meta property="og:site_name" content="Raphael Maria - RM Tech">
+    <meta property="og:title" content="Suzy — Gestão completa para clínicas veterinárias 24h">
+    <meta property="og:description" content="Do balcão à alta: recepção, prontuário, internação, estoque com baixa automática, caixa por unidade e chat interno. Desenvolvido por Raphael Maria.">
+    <meta property="og:image" content="https://raphaelmaria.com.br/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Suzy — Sistema de Gestão Veterinária",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web (navegador), servidor Linux",
+      "softwareVersion": "1.10.1",
+      "inLanguage": "pt-BR",
+      "description": "Sistema web de gestão para clínicas veterinárias 24h com prontuário, recepção, fila, internação, agenda de visitas, estoque, caixa, multiunidades, auditoria e chat interno.",
+      "author": { "@type": "Person", "name": "Raphael Maria", "url": "https://raphaelmaria.com.br/" }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sz-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        .sz-section { padding: 80px 0; border-top: 1px solid var(--bp-border); }
+        .sz-soft { background: var(--bp-bg-soft); }
+        .sz-tag { font-family: var(--font-heading); color: var(--bp-accent); font-size: .85rem; letter-spacing: .04em; }
+        .sz-h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--bp-text-dark); margin: 8px 0 14px; }
+        .sz-lead { color: var(--bp-text-muted); font-size: 1.08rem; line-height: 1.7; max-width: 760px; }
+
+        .sz-hero { padding: 96px 0 72px; background:
+            linear-gradient(var(--bp-bg) 0 0) padding-box,
+            repeating-linear-gradient(0deg, transparent 0 39px, rgba(15,118,110,.06) 39px 40px),
+            repeating-linear-gradient(90deg, transparent 0 39px, rgba(15,118,110,.06) 39px 40px); }
+        .sz-hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+        .sz-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; color: var(--bp-text-dark); margin: 12px 0 18px; }
+        .sz-hero h1 span { color: var(--bp-accent); }
+        .sz-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .sz-btn { display: inline-block; padding: 14px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; transition: var(--transition); }
+        .sz-btn-primary { background: var(--bp-accent); color: #fff; }
+        .sz-btn-primary:hover { background: var(--bp-accent-hover); }
+        .sz-btn-ghost { border: 1px solid var(--bp-border); color: var(--bp-text-dark); background: #fff; }
+        .sz-btn-ghost:hover { border-color: var(--bp-accent); color: var(--bp-accent); }
+
+        .sz-mock { background: #0f172a; border-radius: 12px; padding: 18px; box-shadow: 0 20px 50px rgba(15,23,42,.25); font-family: var(--font-heading); font-size: .8rem; color: #cbd5e1; }
+        .sz-mock-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+        .sz-mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: #334155; display: block; }
+        .sz-col-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .sz-col { background: #1e293b; border-radius: 8px; padding: 8px; }
+        .sz-col b { display: block; color: #5eead4; margin-bottom: 6px; font-size: .72rem; }
+        .sz-card-m { background: #334155; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: .7rem; line-height: 1.35; }
+        .sz-card-m em { color: #fbbf24; font-style: normal; }
+        .sz-card-m.red em { color: #f87171; }
+
+        .sz-pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 36px; }
+        .sz-pain { background: #fff; border: 1px solid var(--bp-border); border-left: 4px solid #dc2626; border-radius: 8px; padding: 20px; }
+        .sz-pain h3 { font-size: 1.02rem; color: var(--bp-text-dark); margin-bottom: 8px; }
+        .sz-pain p { color: var(--bp-text-muted); font-size: .95rem; line-height: 1.6; }
+        .sz-pain .fix { margin-top: 10px; color: var(--bp-accent); font-weight: 600; font-size: .9rem; }
+
+        .sz-flow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; align-items: center; }
+        .sz-step { background: #fff; border: 1px solid var(--bp-border); border-radius: 999px; padding: 8px 16px; font-family: var(--font-heading); font-size: .85rem; color: var(--bp-text-dark); }
+        .sz-arrow { color: var(--bp-accent); font-weight: 700; }
+
+        .sz-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 36px; }
+        .sz-tool { background: #fff; border: 1px solid var(--bp-border); border-radius: 10px; padding: 22px; transition: var(--transition); }
+        .sz-tool:hover { border-color: var(--bp-accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.07); }
+        .sz-tool .ico { font-size: 1.6rem; }
+        .sz-tool h3 { font-size: 1.08rem; margin: 10px 0 8px; color: var(--bp-text-dark); }
+        .sz-tool ul { list-style: none; color: var(--bp-text-muted); font-size: .93rem; line-height: 1.6; }
+        .sz-tool li { padding-left: 18px; position: relative; margin-bottom: 4px; }
+        .sz-tool li::before { content: "›"; position: absolute; left: 4px; color: var(--bp-accent); font-weight: 700; }
+
+        .sz-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 30px; }
+        .sz-role { background: #fff; border: 1px solid var(--bp-border); border-radius: 8px; padding: 16px; }
+        .sz-role b { font-family: var(--font-heading); color: var(--bp-accent); }
+        .sz-role p { color: var(--bp-text-muted); font-size: .9rem; margin-top: 6px; line-height: 1.5; }
+
+        .sz-versions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 36px; }
+        .sz-ver { background: #fff; border: 1px solid var(--bp-border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
+        .sz-ver-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .sz-ver-num { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--bp-text-dark); }
+        .sz-ver-date { font-size: .8rem; color: var(--bp-text-muted); }
+        .sz-badge { align-self: flex-start; font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .04em; }
+        .b-feat { background: #ccfbf1; color: #115e59; }
+        .b-sec { background: #fee2e2; color: #991b1b; }
+        .b-fix { background: #fef3c7; color: #92400e; }
+        .b-base { background: #e0e7ff; color: #3730a3; }
+        .sz-ver h4 { font-size: .98rem; color: var(--bp-text-dark); margin-bottom: 6px; }
+        .sz-ver p { font-size: .88rem; color: var(--bp-text-muted); line-height: 1.55; }
+        .sz-ver.latest { border: 2px solid var(--bp-accent); }
+
+        .sz-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .sz-chip { font-family: var(--font-heading); font-size: .82rem; background: #fff; border: 1px solid var(--bp-border); border-radius: 6px; padding: 6px 12px; color: var(--bp-text-dark); }
+
+        .sz-offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 34px; }
+        .sz-offer-card { background: #fff; border: 1px solid var(--bp-border); border-radius: 10px; padding: 24px; }
+        .sz-offer-card h3 { font-family: var(--font-heading); color: var(--bp-accent); font-size: 1.05rem; margin-bottom: 10px; }
+        .sz-offer-card p { color: var(--bp-text-muted); font-size: .94rem; line-height: 1.6; }
+
+        .sz-final { background: var(--bp-text-dark); color: #e2e8f0; text-align: center; padding: 80px 0; }
+        .sz-final h2 { font-family: var(--font-heading); color: #fff; font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 14px; }
+        .sz-final p { color: #94a3b8; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+        .sz-final .sz-cta { justify-content: center; }
+        .sz-final .sz-btn-ghost { background: transparent; color: #e2e8f0; border-color: #475569; }
+
+        @media (max-width: 860px) { .sz-hero-grid { grid-template-columns: 1fr; } .sz-section { padding: 60px 0; } }
+    </style>
+</head>
+<body>
+
+    <header class="blueprint-header">
+        <div class="container header-container">
+            <a href="index.html" class="blueprint-logo">
+                <span class="bracket">[</span>
+                <span class="logo-inner">RM_TECH_SYS</span>
+                <span class="bracket">]</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#dor">/* A Dor */</a>
+                <a href="#ferramentas">/* Ferramentas */</a>
+                <a href="#versoes">/* Versões */</a>
+                <a href="#negocio">/* Negócio */</a>
+                <a href="index.html">/* RM Tech */</a>
+            </nav>
+            <div class="header-btn-area">
+                <a href="https://wa.me/5511960611839?text=Ol%C3%A1%20Raphael!%20Quero%20conhecer%20o%20sistema%20Suzy." target="_blank" rel="noopener" class="blueprint-btn">Demo.request()</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+    <!-- HERO -->
+    <section class="sz-hero">
+        <div class="sz-wrap sz-hero-grid">
+            <div>
+                <span class="sz-tag">// produto próprio · desenvolvido por Raphael Maria</span>
+                <h1>Suzy: a clínica veterinária 24h <span>funcionando numa tela só.</span></h1>
+                <p class="sz-lead">Da chegada do tutor na recepção até a alta da internação e o fechamento do caixa — prontuário, filas, estoque e equipe conectados em tempo real, em uma ou várias unidades.</p>
+                <div class="sz-cta">
+                    <a class="sz-btn sz-btn-primary" href="https://wa.me/5511960611839?text=Ol%C3%A1%20Raphael!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Suzy." target="_blank" rel="noopener">Agendar demonstração</a>
+                    <a class="sz-btn sz-btn-ghost" href="#ferramentas">Ver o que ele faz ↓</a>
+                </div>
+            </div>
+            <div class="sz-mock" aria-hidden="true">
+                <div class="sz-mock-bar"><i></i><i></i><i></i></div>
+                <div class="sz-col-row">
+                    <div class="sz-col"><b>AGUARDANDO</b>
+                        <div class="sz-card-m">Thor · canino<br><em>⏱ 12 min</em></div>
+                        <div class="sz-card-m">Mia · felino<br><em>⏱ 4 min</em></div>
+                    </div>
+                    <div class="sz-col"><b>EM ATENDIMENTO</b>
+                        <div class="sz-card-m">Bento · canino<br>Dra. A · sala 2</div>
+                    </div>
+                    <div class="sz-col"><b>INTERNADOS</b>
+                        <div class="sz-card-m red">Luna · baia 3<br><em>tutor 13h s/ contato</em></div>
+                        <div class="sz-card-m">Fred · baia 1<br>visita 15:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOR -->
+    <section id="dor" class="sz-section sz-soft">
+        <div class="sz-wrap">
+            <span class="sz-tag">// o problema</span>
+            <h2 class="sz-h2">Clínica 24h não para. A informação não pode se perder.</h2>
+            <p class="sz-lead">Plantões trocando de mãos, pacientes internados, tutores ligando, insumo acabando sem ninguém perceber e caixa que não fecha. A maioria das clínicas ainda resolve isso com papel, planilha e grupo de WhatsApp.</p>
+            <div class="sz-pains">
+                <div class="sz-pain">
+                    <h3>“Quem está atendendo esse animal?”</h3>
+                    <p>Recepção sem visão da fila, veterinário sem saber quem é o próximo, tutor esperando sem resposta.</p>
+                    <p class="fix">→ Quadro da recepção e fila do veterinário em tempo real.</p>
+                </div>
+                <div class="sz-pain">
+                    <h3>Internado sem histórico na troca de plantão</h3>
+                    <p>Medicação, sinais vitais e alimentação anotados em papel; o plantão seguinte não sabe o que foi feito.</p>
+                    <p class="fix">→ Prontuário de internação com linha do tempo e passagem de plantão.</p>
+                </div>
+                <div class="sz-pain">
+                    <h3>Tutor sem notícia, visita sem controle</h3>
+                    <p>Horários de visita lotados ou vazios, tutor horas sem contato e reclamando.</p>
+                    <p class="fix">→ Agenda de visitas por janela e alerta de tutor sem contato.</p>
+                </div>
+                <div class="sz-pain">
+                    <h3>Estoque que some</h3>
+                    <p>Seringa, agulha e medicamento usados e nunca baixados. O inventário nunca bate.</p>
+                    <p class="fix">→ Baixa automática pelo prontuário, sem poluir a conta do tutor.</p>
+                </div>
+                <div class="sz-pain">
+                    <h3>Caixa que não fecha</h3>
+                    <p>Pagamentos parciais, troco, estornos e retiradas sem registro; diferença no fim do turno.</p>
+                    <p class="fix">→ Caixa por unidade e período, com fechamento auditado.</p>
+                </div>
+                <div class="sz-pain">
+                    <h3>Várias unidades, nenhum controle</h3>
+                    <p>Funcionário de uma unidade alterando dados de outra; ninguém sabe quem fez o quê.</p>
+                    <p class="fix">→ Segurança por unidade e trilha de auditoria completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLUXO -->
+    <section class="sz-section">
+        <div class="sz-wrap">
+            <span class="sz-tag">// o fluxo</span>
+            <h2 class="sz-h2">Um caminho único, do balcão à alta</h2>
+            <div class="sz-flow">
+                <span class="sz-step">Busca / cadastro</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Recepção</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Fila do veterinário</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Prontuário</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Internação</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Alta</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Cobrança</span><span class="sz-arrow">→</span>
+                <span class="sz-step">Caixa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section id="ferramentas" class="sz-section sz-soft">
+        <div class="sz-wrap">
+            <span class="sz-tag">// ferramentas disponíveis hoje</span>
+            <h2 class="sz-h2">Tudo o que já está em produção</h2>
+            <p class="sz-lead">Não é protótipo: os módulos abaixo já rodam no dia a dia de uma clínica 24h com mais de uma unidade.</p>
+            <div class="sz-tools">
+                <div class="sz-tool"><div class="ico">🔎</div><h3>Busca, tutores e pets</h3><ul>
+                    <li>Busca por animal, tutor, CPF, nº de prontuário ou chip</li>
+                    <li>Tutor com vários animais; ficha com foto, raça, cor e chip</li>
+                    <li>Histórico clínico completo do paciente</li></ul></div>
+                <div class="sz-tool"><div class="ico">🧾</div><h3>Recepção e fila</h3><ul>
+                    <li>Quadro da recepção em tempo real</li>
+                    <li>Fila do veterinário com tempo de espera</li>
+                    <li>Monitor da coordenação com toda a operação</li></ul></div>
+                <div class="sz-tool"><div class="ico">🩺</div><h3>Prontuário do atendimento</h3><ul>
+                    <li>Exames, tratamento, procedimentos e anexos</li>
+                    <li>Catálogo de serviços com preços e prestadores</li>
+                    <li>Diagnóstico visível só para o perfil clínico</li></ul></div>
+                <div class="sz-tool"><div class="ico">🏥</div><h3>Internação</h3><ul>
+                    <li>Fila de internados com baia, responsável e tempo</li>
+                    <li>Evolução, medicação, sinais vitais, alimentação e notas</li>
+                    <li>Passagem de plantão, alta, óbito ou transferência</li>
+                    <li>Diária automática com prévia do valor acumulado</li></ul></div>
+                <div class="sz-tool"><div class="ico">📅</div><h3>Visitas aos internados</h3><ul>
+                    <li>Janelas de visita configuráveis por unidade</li>
+                    <li>Agendamento do tutor em horários livres</li>
+                    <li>Agenda do dia com presença, falta e cancelamento</li>
+                    <li>Alerta de tutor há mais de 12h sem contato</li></ul></div>
+                <div class="sz-tool"><div class="ico">📦</div><h3>Estoque inteligente</h3><ul>
+                    <li>Saldo por unidade, mínimo com alerta, entradas e perdas</li>
+                    <li>Baixa automática ao lançar o item no prontuário</li>
+                    <li>Escolha de insumo no lançamento (ex.: seringa e agulha)</li>
+                    <li>Consumo interno não aparece na conta do tutor</li></ul></div>
+                <div class="sz-tool"><div class="ico">💳</div><h3>Cobrança e caixa</h3><ul>
+                    <li>Desconto, pagamento parcial, troco e alerta de diferença</li>
+                    <li>Caixa por unidade com retiradas, ajustes e estornos</li>
+                    <li>Fechamento por período</li></ul></div>
+                <div class="sz-tool"><div class="ico">🏢</div><h3>Multiunidades</h3><ul>
+                    <li>Usuário vinculado a uma ou mais unidades</li>
+                    <li>Seletor de unidade ativa no menu</li>
+                    <li>Bloqueio de alterações em outras unidades</li></ul></div>
+                <div class="sz-tool"><div class="ico">💬</div><h3>Chat interno da equipe</h3><ul>
+                    <li>Conversas individuais com nome e unidade do colaborador</li>
+                    <li>Enviada ✓ / lida ✓✓ e contador de não lidas</li>
+                    <li>Privado entre os participantes; retenção de 90 dias</li></ul></div>
+                <div class="sz-tool"><div class="ico">🛡️</div><h3>Segurança e auditoria</h3><ul>
+                    <li>Perfis com permissões específicas</li>
+                    <li>Auditoria: quem fez, o quê, quando e em qual unidade</li>
+                    <li>HTTPS, proteção contra força bruta e cabeçalhos de segurança</li></ul></div>
+                <div class="sz-tool"><div class="ico">⚙️</div><h3>Operação sem dor de cabeça</h3><ul>
+                    <li>Instalação em servidor próprio com um script</li>
+                    <li>Backup diário automático do banco e dos arquivos</li>
+                    <li>Aviso de nova versão nas telas abertas</li>
+                    <li>Marca da clínica trocável sem novo deploy</li></ul></div>
+            </div>
+
+            <h3 class="sz-h2" style="font-size:1.3rem;margin-top:56px">Cada perfil vê o que precisa</h3>
+            <div class="sz-roles">
+                <div class="sz-role"><b>Recepção</b><p>Cadastro, quadro, contato com tutor, visitas e cobrança.</p></div>
+                <div class="sz-role"><b>Veterinário</b><p>Fila, prontuário, internação e passagem de plantão.</p></div>
+                <div class="sz-role"><b>Coordenação</b><p>Monitor, unidades, estoque, equipe e auditoria da unidade.</p></div>
+                <div class="sz-role"><b>Contábil</b><p>Caixa, pagamentos e consulta de estoque.</p></div>
+                <div class="sz-role"><b>Administrador</b><p>Visão total, perfis sensíveis e configurações.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERSÕES -->
+    <section id="versoes" class="sz-section">
+        <div class="sz-wrap">
+            <span class="sz-tag">// evolução contínua</span>
+            <h2 class="sz-h2">Histórico de versões</h2>
+            <p class="sz-lead">Desenvolvimento ativo, guiado pelo uso real da clínica: 16 versões em um mês, cada uma publicada sem parar a operação.</p>
+            <div class="sz-versions">
+                <div class="sz-ver latest"><div class="sz-ver-head"><span class="sz-ver-num">v1.10.1</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-feat">Atual</span><h4>Retenção do chat</h4><p>Histórico de mensagens mantido pelos últimos 90 dias, com limpeza automática.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.10.0</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Mensagens internas</h4><p>Chat individual entre colaboradores com nome e unidade, confirmação de leitura e contador de não lidas.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.9.0</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Auditoria</h4><p>Tela com todas as atividades dos usuários, com filtros por pessoa, ação, registro e período.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.8.x</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-sec">Segurança</span><h4>Exclusão controlada</h4><p>Exclusão definitiva só pelo administrador; tutores em ordem de cadastro; correção de robustez do servidor.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.7.0</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Diária de internação</h4><p>Valor por unidade lançado automaticamente na alta, com prévia do acumulado.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.6.3</span><span class="sz-ver-date">dez/2026</span></div>
+                    <span class="sz-badge b-sec">Segurança</span><h4>Endurecimento (pentest)</h4><p>CSP, limite de login por conta, validação de uploads e diagnóstico restrito ao perfil clínico.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.6.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-sec">Segurança</span><h4>Segurança por unidade</h4><p>Usuários vinculados a unidades, caixa e estoque por unidade, gestão de equipe pela coordenação.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.6.1–2</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-fix">Correção</span><h4>Estabilidade</h4><p>Proteção contra tela em branco e aviso de nova versão disponível nas abas abertas.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.5.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Estoque</h4><p>Medicamentos e insumos com baixa automática pelo prontuário e escolha de seringa/agulha.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.4.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Visitas e unidades</h4><p>Cadastro de unidades com janelas de visita e agendamento do tutor.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.3.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Internação</h4><p>Fila de internados, prontuário com interações abertas, plantão e alta.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.2.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-sec">Segurança</span><h4>HTTPS</h4><p>Acesso externo com certificado e renovação automática, tempo real pelo proxy.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.1.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-feat">Novidade</span><h4>Marca e versões</h4><p>Personalização visual da clínica e histórico de versões e deploys.</p></div>
+                <div class="sz-ver"><div class="sz-ver-head"><span class="sz-ver-num">v1.0.0</span><span class="sz-ver-date">nov/2026</span></div>
+                    <span class="sz-badge b-base">Lançamento</span><h4>Base do sistema</h4><p>Perfis, busca, prontuário, recepção, fila, cobrança, caixa, catálogo e instalador.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGIA -->
+    <section class="sz-section sz-soft">
+        <div class="sz-wrap">
+            <span class="sz-tag">// por baixo do capô</span>
+            <h2 class="sz-h2">Tecnologia moderna, dados sob o seu controle</h2>
+            <p class="sz-lead">Roda no navegador, em computador, tablet ou celular. Pode ser instalado no servidor da própria clínica: os dados ficam com você.</p>
+            <div class="sz-stack">
+                <span class="sz-chip">React + TypeScript</span><span class="sz-chip">Node.js</span><span class="sz-chip">PostgreSQL</span>
+                <span class="sz-chip">Tempo real (SSE)</span><span class="sz-chip">HTTPS</span><span class="sz-chip">Linux + systemd</span><span class="sz-chip">Backup diário</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEGÓCIO -->
+    <section id="negocio" class="sz-section">
+        <div class="sz-wrap">
+            <span class="sz-tag">// aberto para negócio</span>
+            <h2 class="sz-h2">Vamos conversar sobre a sua clínica</h2>
+            <p class="sz-lead">O Suzy é um desenvolvimento próprio, e estou aberto a parcerias e novas implantações.</p>
+            <div class="sz-offer">
+                <div class="sz-offer-card"><h3>Implantação</h3><p>Instalação no seu servidor ou em nuvem, cadastro das unidades, catálogo, estoque e treinamento da equipe.</p></div>
+                <div class="sz-offer-card"><h3>Personalização</h3><p>Marca da clínica, regras de visita, perfis e módulos ajustados ao seu jeito de trabalhar.</p></div>
+                <div class="sz-offer-card"><h3>Evolução e suporte</h3><p>Novas funções sob demanda, atualizações sem parar a operação e suporte técnico direto com o desenvolvedor.</p></div>
+                <div class="sz-offer-card"><h3>Parcerias</h3><p>Redes de clínicas, hospitais veterinários e investidores interessados em levar o Suzy mais longe.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sz-final">
+        <div class="sz-wrap">
+            <h2>Veja o Suzy funcionando</h2>
+            <p>Agende uma demonstração de 30 minutos e veja o fluxo completo, da recepção à alta, com a operação da sua clínica em mente.</p>
+            <div class="sz-cta">
+                <a class="sz-btn sz-btn-primary" href="https://wa.me/5511960611839?text=Ol%C3%A1%20Raphael!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Suzy." target="_blank" rel="noopener">Falar no WhatsApp</a>
+                <a class="sz-btn sz-btn-ghost" href="mailto:raphael.maria@outlook.com?subject=Sistema%20Suzy">raphael.maria@outlook.com</a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="blueprint-footer">
+        <div class="container footer-content">
+            <p>sys.status: running | &copy; 2026 Raphael Maria - RM Tech. Suzy é um software desenvolvido por Raphael Maria. Todos os direitos reservados.</p>
+            <p class="credit"><a href="index.html">← Voltar para RM Tech</a></p>
+        </div>
+    </footer>
+</body>
+</html>
